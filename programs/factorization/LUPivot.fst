@@ -2,6 +2,7 @@ module LUPivot
 
 open StructureTypes.All
 
+(* swap rows to put a nonzero entry in the top-left *)
 assume val pivot (#n: pos) (m: mat n{invertible m})
   : p': mat n{permutation p'} &
     m': mat n{invertible m' /\ top_left_nnz m' /\ mat_mul p' m' == m}

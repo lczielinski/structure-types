@@ -7,6 +7,7 @@ include StructureTypes.Vector.Add
 include StructureTypes.Vector.Scale
 include StructureTypes.Vector.Dot
 include StructureTypes.Vector.Norm
+include StructureTypes.Vector.Support
 include StructureTypes.Matrix
 include StructureTypes.Matrix.Add
 include StructureTypes.Matrix.Apply
@@ -18,6 +19,7 @@ include StructureTypes.Rect
 include StructureTypes.Rect.Add
 include StructureTypes.Rect.Apply
 include StructureTypes.Props.Diag
+include StructureTypes.Props.Band
 include StructureTypes.Props.Triangular
 include StructureTypes.Props.Symmetric
 include StructureTypes.Props.Invertible

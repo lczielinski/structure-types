@@ -13,6 +13,7 @@ open StructureTypes.Matrix.Transpose
 open StructureTypes.Props.Diag
 open StructureTypes.Props.Symmetric
 
+(* x^T m x *)
 let quad (#n: nat) (m: mat n) (x: cvec n) : num = vec_dot x (mat_vec_mul m x)
 
 let spd #n m = symmetric m /\ (forall (x: cvec n). ~(vec_is_zero x) ==> scalar_is_pos (quad m x))
@@ -35,6 +36,7 @@ let rec spd_pos_diag #n m =
   | MNil -> ()
   | MCons a b c m' -> spd_cons #_ #n a b c m'; spd_pos_diag m'
 
+(* quad of the schur complement at y is quad of m at (-(b . y) / a, y) *)
 let schur_quad (#n: nat) (#k: pos{k == n + 1}) (a: num{scalar_is_pos a}) (b: rvec n) (d: mat n) (y: cvec n)
   : Lemma (let s = vec_dot b y in
            let t = scalar_neg (scalar_div s a) in

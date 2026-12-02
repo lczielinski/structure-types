@@ -36,3 +36,21 @@ let nnz_diag_top_left_nnz (#n: pos) (m: mat n)
 
 let rec unit_diag_mat_id (#n: nat) : Lemma (unit_diag (mat_id #n)) [SMTPat (unit_diag (mat_id #n))] =
   if n = 0 then () else unit_diag_mat_id #(n - 1)
+
+let rec unit_diag_mat_transpose (#n: nat) (m: mat n)
+  : Lemma (requires unit_diag m) (ensures unit_diag (mat_transpose m)) [SMTPat (unit_diag (mat_transpose m))] =
+  match m with
+  | MNil -> ()
+  | MCons _ _ _ m' -> unit_diag_mat_transpose m'
+
+let rec pos_diag_mat_transpose (#n: nat) (m: mat n)
+  : Lemma (requires pos_diag m) (ensures pos_diag (mat_transpose m)) [SMTPat (pos_diag (mat_transpose m))] =
+  match m with
+  | MNil -> ()
+  | MCons _ _ _ m' -> pos_diag_mat_transpose m'
+
+let rec nnz_diag_mat_transpose (#n: nat) (m: mat n)
+  : Lemma (requires nnz_diag m) (ensures nnz_diag (mat_transpose m)) [SMTPat (nnz_diag (mat_transpose m))] =
+  match m with
+  | MNil -> ()
+  | MCons _ _ _ m' -> nnz_diag_mat_transpose m'

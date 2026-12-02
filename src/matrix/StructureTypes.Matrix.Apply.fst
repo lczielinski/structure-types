@@ -105,6 +105,7 @@ let rec vec_dot_vec_mat_mul_l (#n: nat) (r: rvec n) (m: mat n) (v: cvec n)
       (scalar_mul s (scalar_mul a x)) (vec_dot r' (vec_scalar_mul c x))
       (scalar_mul s (vec_dot b u)) (vec_dot r' (mat_vec_mul m' u))
 
+(* matrices that act the same on every vector are equal *)
 let rec mat_ext (#n: nat) (m1 m2: mat n)
   : Lemma (requires forall (c: cvec n). mat_vec_mul m1 c == mat_vec_mul m2 c) (ensures m1 == m2) =
   match m1 with

@@ -23,6 +23,7 @@ val lin_indep_cons_scalar_div (#n #k: nat) (#j: pos{j == k + 1}) (v: cvec n) (m:
   : Lemma (requires lin_indep (RCons v m)) (ensures lin_indep #n #j (RCons (vec_scalar_div v a) m))
           [SMTPat (lin_indep #n #j (RCons (vec_scalar_div v a) m))]
 
+(* subtracting multiples of c from the other cols keeps them independent *)
 val lin_indep_rect_sub (#n #k: nat) (c: cvec n) (m: rect n k) (r: rvec k)
   : Lemma (requires lin_indep (RCons c m)) (ensures lin_indep (rect_sub m (vec_rect_outer c r)))
           [SMTPat (lin_indep (rect_sub m (vec_rect_outer c r)))]

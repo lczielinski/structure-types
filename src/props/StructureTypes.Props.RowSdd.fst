@@ -5,6 +5,7 @@ open StructureTypes.Vector
 open StructureTypes.Matrix
 open StructureTypes.Props.Diag
 
+(* strictly diagonally dominant by rows *)
 assume val row_sdd: #n: nat -> mat n -> prop
 
 assume val row_sdd_nnz_diag (#n: nat) (m: mat n)

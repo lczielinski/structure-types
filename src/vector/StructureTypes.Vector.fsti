@@ -14,6 +14,13 @@ let rec vec_zero (#n: nat) : vec n =
 
 let vec_is_zero (#n: nat) (v: vec n) : prop = v == vec_zero #n
 
+(* entries k, k+1, ... of v are zero *)
+let rec vec_is_zero_from (#n: nat) (k: nat) (v: vec n) : prop =
+  if k = 0 then vec_is_zero v
+  else match v with
+    | VNil -> True
+    | VCons _ v' -> vec_is_zero_from (k - 1) v'
+
 val vec_add (#n: nat) (v1 v2: vec n) : v3: vec n
   {(vec_is_zero v1 ==> v3 == v2) /\ (vec_is_zero v2 ==> v3 == v1)}
 

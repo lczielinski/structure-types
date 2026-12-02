@@ -12,6 +12,7 @@ open StructureTypes.Matrix.Apply
 open StructureTypes.Matrix.Outer
 open StructureTypes.Matrix.Mul
 
+(* the schur complement's inverse is the bottom-right block of the inverse *)
 let mat_schur_inverse (#n: nat) (#k: pos{k == n + 1})
     (a: num{scalar_is_nnz a}) (b: rvec n) (c: cvec n) (d: mat n)
     (alpha: num) (beta: rvec n) (gamma: cvec n) (delta: mat n)

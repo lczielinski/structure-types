@@ -10,6 +10,7 @@ val scalar_zero : num
 
 let scalar_is_one (a: num) : prop = a == scalar_one
 let scalar_is_zero (a: num) : prop = a == scalar_zero
+(* nonzero *)
 let scalar_is_nnz (a: num) : prop = ~(scalar_is_zero a)
 let scalar_is_nneg (a: num) : prop = scalar_is_pos a \/ scalar_is_zero a
 

@@ -12,8 +12,10 @@ noeq type rect (n: nat) : nat -> Type =
 val rect_vec_mul (#n #k: nat) (m: rect n k) (x: cvec k) : y: cvec n
   {vec_is_zero x ==> vec_is_zero y}
 
+(* dot r with each col of m *)
 val vec_rect_mul (#n #k: nat) (r: rvec n) (m: rect n k) : rvec k
 
+(* col j is c scaled by r_j *)
 val vec_rect_outer (#n #k: nat) (c: cvec n) (r: rvec k) : rect n k
 
 val rect_add (#n #k: nat) (m1 m2: rect n k) : rect n k
@@ -28,6 +30,7 @@ let rect_proj (#n #k: nat) (m: rect n k) (q: cvec n) : rect n k = vec_rect_outer
 (* remove q from m *)
 let rect_reject (#n #k: nat) (m: rect n k) (q: cvec n) : rect n k = rect_sub m (rect_proj m q)
 
+(* n x k matrix times k x k matrix *)
 val rect_mat_mul (#n #k: nat) (q: rect n k) (r: mat k) : m: rect n k
   {k == 0 ==> m == q}
 

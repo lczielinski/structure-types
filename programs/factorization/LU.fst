@@ -3,8 +3,8 @@ module LU
 open StructureTypes.All
 
 let rec lu (#n: nat) (m: mat n{row_sdd m \/ spd m})
-  : l: mat n{unit_lower l} &
-    u: mat n{upper u /\ nnz_diag u /\ mat_mul l u == m} =
+  : l: mat n{unit_lower l /\ (forall (p: nat). lower_band p m ==> lower_band p l)} &
+    u: mat n{upper u /\ nnz_diag u /\ (forall (q: nat). upper_band q m ==> upper_band q u) /\ mat_mul l u == m} =
   match m with
   | MNil -> (|MNil, MNil|)
   | MCons a b c _ ->

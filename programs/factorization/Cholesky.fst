@@ -3,7 +3,8 @@ module Cholesky
 open StructureTypes.All
 
 let rec cholesky (#n: nat) (m: mat n{spd m})
-  : l: mat n{lower l /\ pos_diag l /\ mat_mul l (mat_transpose l) == m} =
+  : l: mat n{lower l /\ pos_diag l /\ (forall (p: nat). lower_band p m ==> lower_band p l) /\
+             mat_mul l (mat_transpose l) == m} =
   match m with
   | MNil -> MNil
   | MCons a _ c _ ->

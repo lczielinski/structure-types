@@ -44,6 +44,7 @@ val mat_mul (#n: nat) (m1 m2: mat n) : r: mat n
 
 val mat_transpose (#n: nat) (m: mat n) : mat n
 
+(* schur complement d - (c / a) b of m = [[a, b], [c, d]] *)
 let mat_schur (#n: pos) (m: mat n{top_left_nnz m}) : mat (n - 1) =
   let MCons a b c d = m in
   mat_sub d (vec_outer (vec_scalar_div c a) b)

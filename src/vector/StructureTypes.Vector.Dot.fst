@@ -73,6 +73,7 @@ let vec_dot_scalar_div_l (#n: nat) (r: rvec n) (c: cvec n) (a: num{scalar_is_nnz
   vec_dot_scalar_mul_l (vec_scalar_div r a) c a;
   scalar_mul_cancel_r (vec_dot (vec_scalar_div r a) c) (scalar_div (vec_dot r c) a) a
 
+(* rows with the same dot product against every col are equal *)
 let rec vec_ext (#n: nat) (r1 r2: rvec n)
   : Lemma (requires forall (c: cvec n). vec_dot r1 c == vec_dot r2 c) (ensures r1 == r2) =
   match r1 with

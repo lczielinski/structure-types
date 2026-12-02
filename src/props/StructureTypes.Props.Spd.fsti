@@ -6,6 +6,7 @@ open StructureTypes.Matrix
 open StructureTypes.Props.Diag
 open StructureTypes.Props.Symmetric
 
+(* symmetric positive definite *)
 val spd (#n: nat) (m: mat n) : prop
 
 val spd_symmetric (#n: nat) (m: mat n)
