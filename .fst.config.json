@@ -5,8 +5,10 @@
     "--include", "src/vector",
     "--include", "src/matrix",
     "--include", "src/rect",
-    "--include", "src/structure",
-    "--include", "programs",
+    "--include", "src/props",
+    "--include", "programs/triangular",
+    "--include", "programs/factorization",
+    "--include", "programs/solve",
     "--z3version", "4.13.3",
     "--fuel", "2", "--ifuel", "1"
   ]

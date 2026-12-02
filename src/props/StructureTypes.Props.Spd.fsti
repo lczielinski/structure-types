@@ -3,7 +3,8 @@ module StructureTypes.Props.Spd
 open StructureTypes.Scalar
 open StructureTypes.Vector
 open StructureTypes.Matrix
-open StructureTypes.Shape
+open StructureTypes.Props.Diag
+open StructureTypes.Props.Symmetric
 
 val spd (#n: nat) (m: mat n) : prop
 

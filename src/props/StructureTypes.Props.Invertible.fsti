@@ -12,7 +12,11 @@ val invertible_mat_schur (#n: pos) (#k: nat{k == n - 1}) (m: mat n)
   : Lemma (requires invertible m /\ top_left_nnz m) (ensures invertible #k (mat_schur m))
           [SMTPat (invertible #k (mat_schur m))]
 
-val invertible_mat_vec_mul_cancel (#n: nat) (m1 m2: mat n) (x c: cvec n)
+val mat_vec_mul_cancel_l (#n: nat) (m: mat n) (x y: cvec n)
+  : Lemma (requires invertible m /\ mat_vec_mul m x == mat_vec_mul m y) (ensures x == y)
+          [SMTPat (mat_vec_mul m x); SMTPat (mat_vec_mul m y)]
+
+val mat_vec_mul_mat_mul_cancel_l (#n: nat) (m1 m2: mat n) (x c: cvec n)
   : Lemma (requires invertible m1 /\ mat_vec_mul (mat_mul m1 m2) x == mat_vec_mul m1 c)
           (ensures mat_vec_mul m2 x == c)
           [SMTPat (mat_vec_mul (mat_mul m1 m2) x); SMTPat (mat_vec_mul m1 c)]

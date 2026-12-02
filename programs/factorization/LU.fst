@@ -2,9 +2,9 @@ module LU
 
 open StructureTypes.All
 
-let rec lu (#n:nat) (m:mat n{row_sdd m \/ spd m}) :
-  l:mat n{unit_lower l} &
-  u:mat n{upper u /\ nnz_diag u /\ mat_mul l u == m} =
+let rec lu (#n: nat) (m: mat n{row_sdd m \/ spd m})
+  : l: mat n{unit_lower l} &
+    u: mat n{upper u /\ nnz_diag u /\ mat_mul l u == m} =
   match m with
   | MNil -> (|MNil, MNil|)
   | MCons a b c _ ->

@@ -5,12 +5,11 @@ module R = FStar.Math.Sqrt
 
 let num = real
 
+let scalar_is_pos a = a >. 0.0R
+
 let scalar_one = 1.0R
 let scalar_zero = 0.0R
 
-let scalar_is_pos a = a >. 0.0R
-
-let scalar_one_pos a = ()
 let scalar_pos_nnz a = ()
 
 let scalar_mul a1 a2 = a1 *. a2

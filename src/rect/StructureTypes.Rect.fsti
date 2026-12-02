@@ -4,7 +4,7 @@ open StructureTypes.Scalar
 open StructureTypes.Vector
 open StructureTypes.Matrix
 
-(* RCons v m is the n x (k+1) matrix [v | m] *)
+(* RCons v m is the rectangular matrix [v | m] *)
 noeq type rect (n: nat) : nat -> Type =
   | RNil : rect n 0
   | RCons : #k: nat -> cvec n -> rect n k -> rect n (k + 1)

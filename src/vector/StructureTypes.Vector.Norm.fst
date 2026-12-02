@@ -3,7 +3,9 @@ module StructureTypes.Vector.Norm
 open StructureTypes.Scalar
 open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
-open StructureTypes.Vector.Lemmas
+open StructureTypes.Vector.Add
+open StructureTypes.Vector.Scale
+open StructureTypes.Vector.Dot
 
 let rec vec_dot_self_pos (#n: nat) (v: vec n)
   : Lemma (scalar_is_nneg (vec_dot v v) /\ (~(vec_is_zero v) ==> scalar_is_pos (vec_dot v v))) =

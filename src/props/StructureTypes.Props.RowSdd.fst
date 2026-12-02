@@ -3,7 +3,7 @@ module StructureTypes.Props.RowSdd
 open StructureTypes.Scalar
 open StructureTypes.Vector
 open StructureTypes.Matrix
-open StructureTypes.Shape
+open StructureTypes.Props.Diag
 
 assume val row_sdd: #n: nat -> mat n -> prop
 

@@ -3,8 +3,8 @@ module TriInv
 open StructureTypes.All
 
 (* triangular inverse function *)
-let rec tri_inv (#n:nat) (l:mat n{unit_lower l}) :
-  r:mat n{unit_lower r /\ mat_is_inverse l r} =
+let rec tri_inv (#n: nat) (l: mat n{unit_lower l})
+  : r: mat n{unit_lower r /\ mat_is_inverse l r} =
   match l with
   | MNil -> MNil
   | MCons _ _ c l' ->
