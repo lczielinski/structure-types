@@ -16,6 +16,7 @@ let scalar_pos_nnz a = ()
 let scalar_mul a1 a2 = a1 *. a2
 let scalar_mul_assoc a b c = ()
 let scalar_mul_comm a b = ()
+let scalar_mul_self_pos a = ()
 
 let scalar_div a1 a2 = a1 /. a2
 

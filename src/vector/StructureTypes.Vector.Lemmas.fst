@@ -16,6 +16,7 @@ let rec vec_add_inv_l (#n: nat) (v: vec n)
   | VNil -> ()
   | VCons _ v' -> vec_add_inv_l v'
 
+(* too specific? *)
 let rec vec_add_sub_cancel (#n: nat) (v1 v2: vec n)
   : Lemma (vec_add v2 (vec_add v1 (vec_neg v2)) == v1)
           [SMTPat (vec_add v2 (vec_add v1 (vec_neg v2)))] =
@@ -201,3 +202,9 @@ let rec vec_dot_comm (#n: nat) (u v: vec n) : Lemma (vec_dot u v == vec_dot v u)
   match u with
   | VNil -> ()
   | VCons x u' -> let VCons y v' = v in vec_dot_comm u' v'; scalar_mul_comm x y
+
+let vec_dot_scalar_div_l (#n: nat) (r: rvec n) (c: cvec n) (a: num{scalar_is_nnz a})
+  : Lemma (vec_dot (vec_scalar_div r a) c == scalar_div (vec_dot r c) a)
+          [SMTPat (vec_dot (vec_scalar_div r a) c)] =
+  vec_dot_scalar_mul_l (vec_scalar_div r a) c a;
+  scalar_mul_cancel_r (vec_dot (vec_scalar_div r a) c) (scalar_div (vec_dot r c) a) a

@@ -27,11 +27,15 @@ val scalar_mul_assoc (a b c: num)
 val scalar_mul_comm (a b: num)
     : Lemma (scalar_mul a b == scalar_mul b a)
 
+val scalar_mul_self_pos (a: num)
+    : Lemma (requires scalar_is_nnz a) (ensures scalar_is_pos (scalar_mul a a))
+
 val scalar_div (a1: num) (a2: num{scalar_is_nnz a2}) : a3: num{scalar_mul a3 a2 == a1}
 
 val scalar_add (a1 a2: num) : a3: num
       { (scalar_is_zero a1 ==> a2 == a3) /\ (scalar_is_zero a2 ==> a1 == a3) /\
-        (scalar_is_pos a1 /\ scalar_is_pos a2 ==> scalar_is_pos a3) }
+        (scalar_is_pos a1 /\ scalar_is_nneg a2 ==> scalar_is_pos a3) /\
+        (scalar_is_nneg a1 /\ scalar_is_pos a2 ==> scalar_is_pos a3) }
 
 val scalar_add_comm (a b: num)
     : Lemma (scalar_add a b == scalar_add b a)
