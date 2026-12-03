@@ -132,3 +132,7 @@ let mat_mul_id_ext (#n: nat) (m r: mat n)
   let aux (v: cvec n) : Lemma (mat_vec_mul (mat_mul m r) v == mat_vec_mul mat_id v) = mat_vec_mul_assoc m r v in
   FStar.Classical.forall_intro aux;
   mat_ext (mat_mul m r) mat_id
+
+let mat_inverse_unique (#n: nat) (m r1 r2: mat n)
+  : Lemma (requires mat_is_inverse m r1 /\ mat_is_inverse m r2) (ensures r1 == r2) =
+  mat_mul_assoc r1 m r2

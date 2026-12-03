@@ -3,6 +3,7 @@ module StructureTypes.Props.Invertible
 open StructureTypes.Vector
 open StructureTypes.Matrix
 open StructureTypes.Matrix.Mul
+open StructureTypes.Matrix.Transpose
 open StructureTypes.Matrix.Schur
 
 let invertible #n m = exists (r: mat n). mat_is_inverse m r
@@ -41,3 +42,11 @@ let mat_vec_mul_cancel_l #n m x y =
 let mat_vec_mul_mat_mul_cancel_l #n m1 m2 x c =
   mat_vec_mul_assoc m1 m2 x;
   mat_vec_mul_cancel_l m1 (mat_vec_mul m2 x) c
+
+let mat_is_inverse_mat_transpose #n a ai =
+  mat_transpose_mat_mul ai a;
+  mat_transpose_mat_mul a ai
+
+let mat_is_inverse_mat_mul #n a ai b bi =
+  mat_mul_inverse_cancel a b bi ai;
+  mat_mul_inverse_cancel bi ai a b

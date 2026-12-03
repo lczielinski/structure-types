@@ -57,3 +57,20 @@ let rec vec_scalar_div_assoc (#n: nat) (v: vec n) (a1: num{scalar_is_nnz a1}) (a
   match v with
   | VNil -> ()
   | VCons _ v' -> vec_scalar_div_assoc v' a1 a2
+
+let rec vec_scalar_mul_recip (#n: nat) (v: vec n) (a: num{scalar_is_nnz a})
+  : Lemma (vec_scalar_mul v (scalar_div scalar_one a) == vec_scalar_div v a)
+          [SMTPat (vec_scalar_mul v (scalar_div scalar_one a))] =
+  match v with
+  | VNil -> ()
+  | VCons x v' -> vec_scalar_mul_recip v' a; scalar_mul_div_comm x scalar_one a
+
+let rec vec_scalar_div_neg_l (#n: nat) (v: vec n) (a: num{scalar_is_nnz a})
+  : Lemma (vec_scalar_div (vec_neg v) a == vec_neg (vec_scalar_div v a))
+          [SMTPat (vec_scalar_div (vec_neg v) a)] =
+  match v with
+  | VNil -> ()
+  | VCons x v' ->
+    vec_scalar_div_neg_l v' a;
+    scalar_mul_neg_l (scalar_div x a) a;
+    scalar_mul_cancel_r (scalar_div (scalar_neg x) a) (scalar_neg (scalar_div x a)) a
