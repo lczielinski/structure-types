@@ -3,9 +3,9 @@ module GramSchmidt
 open StructureTypes.All
 
 let rec gram_schmidt (#n #k: nat) (m: rect n k{lin_indep m})
-                                  (* span(q) subset span(m) ??? *)
+                                 (* span(q) subset span(m) *)
   : q: rect n k{orthonormal q /\ (forall (w: cvec n). ortho m w ==> ortho q w)} &
-    r: mat k{upper r /\ pos_diag r /\ rect_mat_mul q r == m} =
+    r: mat k{upper r /\ pos_diag r /\ rect_mat_mul q r == m} = (* span(m) subset span(q) *)
   match m with
   | RNil -> (|RNil, MNil|)
   | RCons v m' ->
