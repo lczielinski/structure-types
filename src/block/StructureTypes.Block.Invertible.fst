@@ -109,3 +109,35 @@ let invertible_mat_block (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a ai: mat n1) (
   in
   invertible_inverse s;
   FStar.Classical.forall_intro (FStar.Classical.move_requires aux)
+
+(* inverse of [[a, b], [c, d]] from ai and the inverse si of its schur complement *)
+let mat_block_inverse (#n1 #n2: nat) (ai: mat n1) (bt c: rect n2 n1) (si: mat n2) : mat (n1 + n2) =
+  mat_mul (mat_block ai (rect_neg (mat_rect_mul (mat_transpose si) (rect_mat_mul bt (mat_transpose ai)))) rect_zero si)
+          (mat_block mat_id rect_zero (rect_neg (rect_mat_mul c ai)) mat_id)
+
+let mat_block_inverse_facts (#n1 #n2: nat) (a ai: mat n1) (bt c: rect n2 n1) (d si: mat n2)
+  : Lemma (requires mat_is_inverse a ai /\ mat_is_inverse (mat_block_schur ai bt c d) si)
+          (ensures mat_is_inverse #(n1 + n2) (mat_block a bt c d) (mat_block_inverse ai bt c si)) =
+  let s = mat_block_schur ai bt c d in
+  let l = rect_mat_mul c ai in
+  let lm = mat_block mat_id rect_zero l mat_id in
+  let um = mat_block a bt rect_zero s in
+  let li = mat_block mat_id rect_zero (rect_neg l) mat_id in
+  let ui = mat_block ai (rect_neg (mat_rect_mul (mat_transpose si) (rect_mat_mul bt (mat_transpose ai)))) rect_zero si in
+  mat_block_lu a ai bt c d;
+  mat_block_lower_inverse #n1 #n2 l;
+  mat_block_upper_inverse a ai bt s si;
+  mat_mul_inverse_cancel ui li lm um;
+  mat_mul_inverse_cancel lm um ui li
+
+let mat_block_inverse_l (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a ai: mat n1) (bt c: rect n2 n1) (d si: mat n2)
+  : Lemma (requires mat_is_inverse a ai /\ mat_is_inverse (mat_block_schur ai bt c d) si)
+          (ensures mat_mul #k (mat_block_inverse ai bt c si) (mat_block a bt c d) == mat_id)
+          [SMTPat (mat_mul #k (mat_block_inverse ai bt c si) (mat_block a bt c d))] =
+  mat_block_inverse_facts a ai bt c d si
+
+let mat_block_inverse_r (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a ai: mat n1) (bt c: rect n2 n1) (d si: mat n2)
+  : Lemma (requires mat_is_inverse a ai /\ mat_is_inverse (mat_block_schur ai bt c d) si)
+          (ensures mat_mul #k (mat_block a bt c d) (mat_block_inverse ai bt c si) == mat_id)
+          [SMTPat (mat_mul #k (mat_block a bt c d) (mat_block_inverse ai bt c si))] =
+  mat_block_inverse_facts a ai bt c d si
