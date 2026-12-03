@@ -10,6 +10,17 @@ let invertible #n m = exists (r: mat n). mat_is_inverse m r
 let invertible_intro #n m r =
   FStar.Classical.exists_intro (fun (r': mat n) -> mat_is_inverse m r') r
 
+let invertible_inverse #n m = ()
+
+let invertible_mat_mul #n m1 m2 =
+  let aux (r1 r2: mat n)
+    : Lemma (requires mat_is_inverse m1 r1 /\ mat_is_inverse m2 r2) (ensures invertible (mat_mul m1 m2)) =
+    mat_mul_inverse_cancel m1 m2 r2 r1;
+    mat_mul_inverse_cancel r2 r1 m1 m2;
+    invertible_intro (mat_mul m1 m2) (mat_mul r2 r1)
+  in
+  FStar.Classical.forall_intro_2 (FStar.Classical.move_requires_2 aux)
+
 let invertible_mat_schur #n #k m =
   let MCons #j a b c d = m in
   let aux (r: mat n)

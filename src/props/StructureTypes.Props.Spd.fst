@@ -13,13 +13,11 @@ open StructureTypes.Matrix.Transpose
 open StructureTypes.Props.Diag
 open StructureTypes.Props.Symmetric
 
-(* x^T m x *)
-let quad (#n: nat) (m: mat n) (x: cvec n) : num = vec_dot x (mat_vec_mul m x)
-
 let spd #n m = symmetric m /\ (forall (x: cvec n). ~(vec_is_zero x) ==> scalar_is_pos (quad m x))
 
-let spd_at (#n: nat) (m: mat n) (x: cvec n)
-  : Lemma (requires spd m /\ ~(vec_is_zero x)) (ensures scalar_is_pos (quad m x)) = ()
+let spd_at #n m x = ()
+
+let spd_intro #n m = ()
 
 let spd_symmetric #n m = ()
 

@@ -8,6 +8,13 @@ val invertible (#n: nat) (m: mat n) : prop
 val invertible_intro (#n: nat) (m r: mat n)
   : Lemma (requires mat_is_inverse m r) (ensures invertible m)
 
+val invertible_inverse (#n: nat) (m: mat n)
+  : Lemma (requires invertible m) (ensures exists (r: mat n). mat_is_inverse m r)
+
+val invertible_mat_mul (#n: nat) (m1 m2: mat n)
+  : Lemma (requires invertible m1 /\ invertible m2) (ensures invertible (mat_mul m1 m2))
+          [SMTPat (invertible (mat_mul m1 m2))]
+
 val invertible_mat_schur (#n: pos) (#k: nat{k == n - 1}) (m: mat n)
   : Lemma (requires invertible m /\ top_left_nnz m) (ensures invertible #k (mat_schur m))
           [SMTPat (invertible #k (mat_schur m))]

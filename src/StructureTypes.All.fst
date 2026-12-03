@@ -37,3 +37,5 @@ include StructureTypes.Props.Spd
 include StructureTypes.Props.LinIndep
 include StructureTypes.Props.Orthonormal
 include StructureTypes.Block.Props
+include StructureTypes.Block.Invertible
+include StructureTypes.Block.Spd

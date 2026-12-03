@@ -99,3 +99,21 @@ let rec rect_vec_mul_zero_l (#n #k: nat) (x: cvec k)
 let rec vec_rect_mul_zero_r (#n #k: nat) (r: rvec n)
   : Lemma (vec_is_zero (vec_rect_mul r (rect_zero #n #k))) [SMTPat (vec_rect_mul r (rect_zero #n #k))] =
   if k = 0 then () else vec_rect_mul_zero_r #n #(k - 1) r
+
+let rec rect_vec_mul_neg_r (#n #k: nat) (m: rect n k) (x: cvec k)
+  : Lemma (rect_vec_mul m (vec_neg x) == vec_neg (rect_vec_mul m x)) =
+  match m with
+  | RNil -> ()
+  | RCons v m' -> let VCons x1 x' = x in rect_vec_mul_neg_r m' x'
+
+let rec vec_rect_mul_zero_l (#n #k: nat) (m: rect n k)
+  : Lemma (vec_is_zero (vec_rect_mul (vec_zero #n) m)) [SMTPat (vec_rect_mul (vec_zero #n) m)] =
+  match m with
+  | RNil -> ()
+  | RCons _ m' -> vec_rect_mul_zero_l m'
+
+let rec vec_rect_mul_neg_r (#n #k: nat) (r: rvec n) (m: rect n k)
+  : Lemma (vec_rect_mul r (rect_neg m) == vec_neg (vec_rect_mul r m)) =
+  match m with
+  | RNil -> ()
+  | RCons v m' -> vec_rect_mul_neg_r r m'

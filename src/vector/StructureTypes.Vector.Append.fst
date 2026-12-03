@@ -60,3 +60,8 @@ let rec vec_dot_append (#n1 #n2: nat) (r1: rvec n1) (r2: rvec n2) (c1: cvec n1) 
     let VCons y c1' = c1 in
     vec_dot_append r1' r2 c1' c2;
     scalar_add_assoc (scalar_mul x y) (vec_dot r1' c1') (vec_dot r2 c2)
+
+let vec_is_zero_append (#n1 #n2: nat) (v: vec n1) (w: vec n2)
+  : Lemma (vec_is_zero (vec_append v w) <==> vec_is_zero v /\ vec_is_zero w) =
+  vec_zero_append #n1 #n2;
+  FStar.Classical.move_requires (vec_append_inj v vec_zero w) vec_zero

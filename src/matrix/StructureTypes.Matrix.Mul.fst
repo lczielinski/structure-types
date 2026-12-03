@@ -126,3 +126,9 @@ let mat_mul_inverse_cancel (#n: nat) (a b c m: mat n)
           [SMTPat (mat_mul (mat_mul a b) (mat_mul c m))] =
   mat_mul_assoc a b (mat_mul c m);
   mat_mul_assoc b c m
+
+let mat_mul_id_ext (#n: nat) (m r: mat n)
+  : Lemma (requires forall (v: cvec n). mat_vec_mul m (mat_vec_mul r v) == v) (ensures mat_mul m r == mat_id) =
+  let aux (v: cvec n) : Lemma (mat_vec_mul (mat_mul m r) v == mat_vec_mul mat_id v) = mat_vec_mul_assoc m r v in
+  FStar.Classical.forall_intro aux;
+  mat_ext (mat_mul m r) mat_id

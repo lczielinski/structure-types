@@ -11,11 +11,6 @@ open StructureTypes.Props.Band
 open StructureTypes.Props.Triangular
 open StructureTypes.Props.Symmetric
 
-let vec_is_zero_append (#n1 #n2: nat) (v: vec n1) (w: vec n2)
-  : Lemma (vec_is_zero (vec_append v w) <==> vec_is_zero v /\ vec_is_zero w) =
-  vec_zero_append #n1 #n2;
-  FStar.Classical.move_requires (vec_append_inj v vec_zero w) vec_zero
-
 let rec symmetric_mat_block (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a: mat n1) (bt c: rect n2 n1) (d: mat n2)
   : Lemma (symmetric #k (mat_block a bt c d) <==> symmetric a /\ symmetric d /\ bt == c)
           [SMTPat (symmetric #k (mat_block a bt c d))] =
