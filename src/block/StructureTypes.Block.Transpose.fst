@@ -1,7 +1,5 @@
 module StructureTypes.Block.Transpose
 
-open StructureTypes.Scalar
-open StructureTypes.Vector
 open StructureTypes.Matrix
 open StructureTypes.Rect
 open StructureTypes.Block

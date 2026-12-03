@@ -1,6 +1,5 @@
 module StructureTypes.Block.Mul
 
-open StructureTypes.Scalar
 open StructureTypes.Vector
 open StructureTypes.Vector.Add
 open StructureTypes.Vector.Append

@@ -1,11 +1,9 @@
 module StructureTypes.Matrix.Schur
 
 open StructureTypes.Scalar
-open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
 open StructureTypes.Vector.Add
 open StructureTypes.Vector.Scale
-open StructureTypes.Vector.Dot
 open StructureTypes.Matrix
 open StructureTypes.Matrix.Add
 open StructureTypes.Matrix.Apply

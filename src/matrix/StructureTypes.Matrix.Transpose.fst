@@ -1,7 +1,6 @@
 module StructureTypes.Matrix.Transpose
 
 open StructureTypes.Scalar
-open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
 open StructureTypes.Vector.Dot
 open StructureTypes.Matrix

@@ -1,6 +1,5 @@
 module StructureTypes.Block.Invertible
 
-open StructureTypes.Scalar
 open StructureTypes.Vector
 open StructureTypes.Vector.Add
 open StructureTypes.Vector.Append
@@ -90,32 +89,12 @@ let mat_block_upper_inverse (#n1 #n2: nat) (a ai: mat n1) (bt: rect n2 n1) (s si
   mat_mul_id_ext m r;
   mat_mul_id_ext r m
 
-let invertible_mat_block (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a ai: mat n1) (bt c: rect n2 n1) (d: mat n2)
-  : Lemma (requires mat_is_inverse a ai /\ invertible (mat_block_schur ai bt c d))
-          (ensures invertible #k (mat_block a bt c d))
-          [SMTPat (invertible #k (mat_block a bt c d)); SMTPat (mat_block_schur ai bt c d)] =
-  let s = mat_block_schur ai bt c d in
-  let l = rect_mat_mul c ai in
-  let aux (si: mat n2) : Lemma (requires mat_is_inverse s si) (ensures invertible #k (mat_block a bt c d)) =
-    let lm : mat k = mat_block mat_id rect_zero l mat_id in
-    let um : mat k = mat_block a bt rect_zero s in
-    mat_block_lower_inverse #n1 #n2 l;
-    mat_block_upper_inverse a ai bt s si;
-    invertible_intro lm (mat_block mat_id rect_zero (rect_neg l) mat_id);
-    invertible_intro um (mat_block ai (rect_neg (mat_rect_mul (mat_transpose si) (rect_mat_mul bt (mat_transpose ai))))
-                                   rect_zero si);
-    mat_block_lu a ai bt c d;
-    invertible_mat_mul lm um
-  in
-  invertible_inverse s;
-  FStar.Classical.forall_intro (FStar.Classical.move_requires aux)
-
 (* inverse of [[a, b], [c, d]] from ai and the inverse si of its schur complement *)
 let mat_block_inverse (#n1 #n2: nat) (ai: mat n1) (bt c: rect n2 n1) (si: mat n2) : mat (n1 + n2) =
   mat_mul (mat_block ai (rect_neg (mat_rect_mul (mat_transpose si) (rect_mat_mul bt (mat_transpose ai)))) rect_zero si)
           (mat_block mat_id rect_zero (rect_neg (rect_mat_mul c ai)) mat_id)
 
-let mat_block_inverse_facts (#n1 #n2: nat) (a ai: mat n1) (bt c: rect n2 n1) (d si: mat n2)
+let mat_is_inverse_mat_block (#n1 #n2: nat) (a ai: mat n1) (bt c: rect n2 n1) (d si: mat n2)
   : Lemma (requires mat_is_inverse a ai /\ mat_is_inverse (mat_block_schur ai bt c d) si)
           (ensures mat_is_inverse #(n1 + n2) (mat_block a bt c d) (mat_block_inverse ai bt c si)) =
   let s = mat_block_schur ai bt c d in
@@ -134,10 +113,22 @@ let mat_block_inverse_l (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a ai: mat n1) (b
   : Lemma (requires mat_is_inverse a ai /\ mat_is_inverse (mat_block_schur ai bt c d) si)
           (ensures mat_mul #k (mat_block_inverse ai bt c si) (mat_block a bt c d) == mat_id)
           [SMTPat (mat_mul #k (mat_block_inverse ai bt c si) (mat_block a bt c d))] =
-  mat_block_inverse_facts a ai bt c d si
+  mat_is_inverse_mat_block a ai bt c d si
 
 let mat_block_inverse_r (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a ai: mat n1) (bt c: rect n2 n1) (d si: mat n2)
   : Lemma (requires mat_is_inverse a ai /\ mat_is_inverse (mat_block_schur ai bt c d) si)
           (ensures mat_mul #k (mat_block a bt c d) (mat_block_inverse ai bt c si) == mat_id)
           [SMTPat (mat_mul #k (mat_block a bt c d) (mat_block_inverse ai bt c si))] =
-  mat_block_inverse_facts a ai bt c d si
+  mat_is_inverse_mat_block a ai bt c d si
+
+let invertible_mat_block (#n1 #n2: nat) (#k: nat{k == n1 + n2}) (a ai: mat n1) (bt c: rect n2 n1) (d: mat n2)
+  : Lemma (requires mat_is_inverse a ai /\ invertible (mat_block_schur ai bt c d))
+          (ensures invertible #k (mat_block a bt c d))
+          [SMTPat (invertible #k (mat_block a bt c d)); SMTPat (mat_block_schur ai bt c d)] =
+  let aux (si: mat n2)
+    : Lemma (requires mat_is_inverse (mat_block_schur ai bt c d) si) (ensures invertible #k (mat_block a bt c d)) =
+    mat_is_inverse_mat_block a ai bt c d si;
+    invertible_intro #k (mat_block a bt c d) (mat_block_inverse ai bt c si)
+  in
+  invertible_inverse (mat_block_schur ai bt c d);
+  FStar.Classical.forall_intro (FStar.Classical.move_requires aux)

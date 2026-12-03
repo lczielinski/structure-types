@@ -6,7 +6,6 @@ open StructureTypes.Vector.Add
 open StructureTypes.Vector.Dot
 open StructureTypes.Vector.Append
 open StructureTypes.Matrix
-open StructureTypes.Matrix.Apply
 open StructureTypes.Matrix.Mul
 open StructureTypes.Rect
 open StructureTypes.Rect.Apply

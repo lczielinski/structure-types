@@ -3,8 +3,6 @@ module StructureTypes.Vector.Dot
 open StructureTypes.Scalar
 open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
-open StructureTypes.Vector.Add
-open StructureTypes.Vector.Scale
 
 let rec vec_dot_comm (#n: nat) (u v: vec n) : Lemma (vec_dot u v == vec_dot v u) =
   match u with

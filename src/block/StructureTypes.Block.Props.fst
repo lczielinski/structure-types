@@ -1,13 +1,10 @@
 module StructureTypes.Block.Props
 
-open StructureTypes.Scalar
-open StructureTypes.Vector
 open StructureTypes.Vector.Append
 open StructureTypes.Matrix
 open StructureTypes.Rect
 open StructureTypes.Block
 open StructureTypes.Props.Diag
-open StructureTypes.Props.Band
 open StructureTypes.Props.Triangular
 open StructureTypes.Props.Symmetric
 

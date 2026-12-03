@@ -3,7 +3,6 @@ module StructureTypes.Vector.Scale
 open StructureTypes.Scalar
 open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
-open StructureTypes.Vector.Add
 
 let rec vec_scalar_mul_neg_r (#n: nat) (v: vec n) (a: num)
   : Lemma (vec_scalar_mul v (scalar_neg a) == vec_neg (vec_scalar_mul v a))

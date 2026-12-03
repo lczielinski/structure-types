@@ -1,7 +1,5 @@
 module StructureTypes.Props.Triangular
 
-open StructureTypes.Scalar
-open StructureTypes.Vector
 open StructureTypes.Matrix
 open StructureTypes.Props.Diag
 open StructureTypes.Props.Band

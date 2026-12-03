@@ -1,7 +1,6 @@
 module StructureTypes.Props.Diag
 
 open StructureTypes.Scalar
-open StructureTypes.Vector
 open StructureTypes.Matrix
 
 let rec unit_diag (#n: nat) (m: mat n) : prop =

@@ -3,14 +3,11 @@ module StructureTypes.Props.Spd
 open StructureTypes.Scalar
 open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
-open StructureTypes.Vector.Add
-open StructureTypes.Vector.Scale
 open StructureTypes.Vector.Dot
 open StructureTypes.Matrix
 open StructureTypes.Matrix.Apply
 open StructureTypes.Matrix.Outer
 open StructureTypes.Matrix.Transpose
-open StructureTypes.Props.Diag
 open StructureTypes.Props.Symmetric
 
 let spd #n m = symmetric m /\ (forall (x: cvec n). ~(vec_is_zero x) ==> scalar_is_pos (quad m x))

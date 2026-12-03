@@ -22,12 +22,12 @@ let rec spd_inv_schur (#n: nat) (m: mat n{spd m})
 let spd_inv_cholesky (#n: nat) (m: mat n{spd m})
   : r: mat n{mat_is_inverse m r} =
   let l = cholesky m in
-  let li = lower_inv l in
+  let li = tri_inv l in
   mat_mul (mat_transpose li) li
 
 let spd_inv_ldlt (#n: nat) (m: mat n{spd m})
   : r: mat n{mat_is_inverse m r} =
   let (|l, dg|) = ldlt m in
   let li = tri_inv l in
-  let di = lower_inv dg in
+  let di = tri_inv dg in
   mat_mul (mat_mul (mat_transpose li) di) li

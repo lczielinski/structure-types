@@ -1,10 +1,7 @@
 module StructureTypes.Props.Orthonormal
 
 open StructureTypes.Scalar
-open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
-open StructureTypes.Vector.Add
-open StructureTypes.Vector.Scale
 open StructureTypes.Vector.Dot
 open StructureTypes.Vector.Norm
 open StructureTypes.Rect

@@ -1,7 +1,6 @@
 module StructureTypes.Vector.Append
 
 open StructureTypes.Scalar
-open StructureTypes.Scalar.Lemmas
 open StructureTypes.Vector
 
 let rec vec_split (n1: nat) (#n2: nat) (v: vec (n1 + n2)) : x: vec n1 & y: vec n2{vec_append x y == v} =

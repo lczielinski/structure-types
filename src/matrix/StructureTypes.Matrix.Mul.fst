@@ -7,7 +7,6 @@ open StructureTypes.Vector.Add
 open StructureTypes.Vector.Scale
 open StructureTypes.Vector.Dot
 open StructureTypes.Matrix
-open StructureTypes.Matrix.Add
 open StructureTypes.Matrix.Apply
 
 let rec mat_vec_mul_assoc (#n: nat) (m1 m2: mat n) (v: cvec n)

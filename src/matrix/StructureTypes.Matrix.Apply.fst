@@ -70,6 +70,12 @@ let mat_vec_mul_scalar_div_r (#n: nat) (m: mat n) (c: cvec n) (l: num{scalar_is_
   mat_vec_mul_scalar_mul_r m (vec_scalar_div c l) l;
   vec_scalar_mul_div_cancel (mat_vec_mul m (vec_scalar_div c l)) l
 
+let rec mat_vec_mul_zero_l (#n: nat) (v: cvec n)
+  : Lemma (vec_is_zero (mat_vec_mul (mat_zero #n) v)) [SMTPat (mat_vec_mul (mat_zero #n) v)] =
+  match v with
+  | VNil -> ()
+  | VCons _ v' -> mat_vec_mul_zero_l v'
+
 let rec mat_vec_mul_vec_outer_l (#n: nat) (c: cvec n) (r: rvec n) (v: cvec n)
   : Lemma (mat_vec_mul (vec_outer c r) v == vec_scalar_mul c (vec_dot r v)) =
   match c with
@@ -122,9 +128,3 @@ let rec mat_ext (#n: nat) (m1 m2: mat n)
     FStar.Classical.forall_intro aux;
     mat_ext m1' m2';
     vec_ext b1 b2
-
-let rec mat_vec_mul_zero_l (#n: nat) (v: cvec n)
-  : Lemma (vec_is_zero (mat_vec_mul (mat_zero #n) v)) [SMTPat (mat_vec_mul (mat_zero #n) v)] =
-  match v with
-  | VNil -> ()
-  | VCons _ v' -> mat_vec_mul_zero_l v'

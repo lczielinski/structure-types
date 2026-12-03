@@ -43,8 +43,6 @@ let rec vec_add_inv_l (#n: nat) (v: vec n)
   | VNil -> ()
   | VCons _ v' -> vec_add_inv_l v'
 
-(* too specific? *)
-
 let rec vec_add_sub_cancel (#n: nat) (v1 v2: vec n)
   : Lemma (vec_add v2 (vec_add v1 (vec_neg v2)) == v1)
           [SMTPat (vec_add v2 (vec_add v1 (vec_neg v2)))] =

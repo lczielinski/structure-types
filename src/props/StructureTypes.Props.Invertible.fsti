@@ -27,10 +27,3 @@ val mat_vec_mul_mat_mul_cancel_l (#n: nat) (m1 m2: mat n) (x c: cvec n)
   : Lemma (requires invertible m1 /\ mat_vec_mul (mat_mul m1 m2) x == mat_vec_mul m1 c)
           (ensures mat_vec_mul m2 x == c)
           [SMTPat (mat_vec_mul (mat_mul m1 m2) x); SMTPat (mat_vec_mul m1 c)]
-
-val mat_is_inverse_mat_transpose (#n: nat) (a ai: mat n)
-  : Lemma (requires mat_is_inverse a ai) (ensures mat_is_inverse (mat_transpose a) (mat_transpose ai))
-
-val mat_is_inverse_mat_mul (#n: nat) (a ai b bi: mat n)
-  : Lemma (requires mat_is_inverse a ai /\ mat_is_inverse b bi)
-          (ensures mat_is_inverse (mat_mul a b) (mat_mul bi ai))

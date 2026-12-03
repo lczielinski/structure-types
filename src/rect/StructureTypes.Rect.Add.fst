@@ -1,7 +1,5 @@
 module StructureTypes.Rect.Add
 
-open StructureTypes.Scalar
-open StructureTypes.Vector
 open StructureTypes.Vector.Add
 open StructureTypes.Rect
 
