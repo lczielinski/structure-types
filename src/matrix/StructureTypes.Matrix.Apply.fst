@@ -122,3 +122,9 @@ let rec mat_ext (#n: nat) (m1 m2: mat n)
     FStar.Classical.forall_intro aux;
     mat_ext m1' m2';
     vec_ext b1 b2
+
+let rec mat_vec_mul_zero_l (#n: nat) (v: cvec n)
+  : Lemma (vec_is_zero (mat_vec_mul (mat_zero #n) v)) [SMTPat (mat_vec_mul (mat_zero #n) v)] =
+  match v with
+  | VNil -> ()
+  | VCons _ v' -> mat_vec_mul_zero_l v'

@@ -8,6 +8,7 @@ include StructureTypes.Vector.Scale
 include StructureTypes.Vector.Dot
 include StructureTypes.Vector.Norm
 include StructureTypes.Vector.Support
+include StructureTypes.Vector.Append
 include StructureTypes.Matrix
 include StructureTypes.Matrix.Add
 include StructureTypes.Matrix.Apply
@@ -18,6 +19,13 @@ include StructureTypes.Matrix.Schur
 include StructureTypes.Rect
 include StructureTypes.Rect.Add
 include StructureTypes.Rect.Apply
+include StructureTypes.Rect.Mul
+include StructureTypes.Block
+include StructureTypes.Block.Apply
+include StructureTypes.Block.Add
+include StructureTypes.Block.Transpose
+include StructureTypes.Block.Mul
+include StructureTypes.Block.Schur
 include StructureTypes.Props.Diag
 include StructureTypes.Props.Band
 include StructureTypes.Props.Triangular
@@ -28,3 +36,4 @@ include StructureTypes.Props.RowSdd
 include StructureTypes.Props.Spd
 include StructureTypes.Props.LinIndep
 include StructureTypes.Props.Orthonormal
+include StructureTypes.Block.Props

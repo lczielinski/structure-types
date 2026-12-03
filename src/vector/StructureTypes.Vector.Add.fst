@@ -56,6 +56,16 @@ let rec vec_add_sub_cancel (#n: nat) (v1 v2: vec n)
     scalar_add_comm x (scalar_neg y);
     scalar_add_assoc y (scalar_neg y) x
 
+let rec vec_sub_add_cancel (#n: nat) (v w: vec n)
+  : Lemma (vec_add (vec_add v (vec_neg w)) w == v) [SMTPat (vec_add (vec_add v (vec_neg w)) w)] =
+  match v with
+  | VNil -> ()
+  | VCons x v' ->
+    let VCons y w' = w in
+    vec_sub_add_cancel v' w';
+    scalar_add_assoc x (scalar_neg y) y;
+    scalar_add_comm (scalar_neg y) y
+
 let rec vec_neg_involutive (#n: nat) (v: vec n)
   : Lemma (vec_neg (vec_neg v) == v) [SMTPat (vec_neg (vec_neg v))] =
   match v with

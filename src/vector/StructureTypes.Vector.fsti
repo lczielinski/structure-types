@@ -37,6 +37,8 @@ val vec_scalar_div (#n: nat) (v1: vec n) (a: num{scalar_is_nnz a}) : v2: vec n
 val vec_dot (#n: nat) (r: rvec n) (c: cvec n) : a: num
   {(vec_is_zero r \/ vec_is_zero c) ==> scalar_is_zero a}
 
+val vec_append (#n1 #n2: nat) (v: vec n1) (w: vec n2) : vec (n1 + n2)
+
 val vec_add_cons (#n: nat) (#k: pos{k == n + 1}) (x: num) (v: vec n) (y: num) (w: vec n)
   : Lemma (vec_add #k (VCons x v) (VCons y w) == VCons (scalar_add x y) (vec_add v w))
           [SMTPat (vec_add #k (VCons x v) (VCons y w))]
@@ -56,3 +58,10 @@ val vec_scalar_div_cons (#n: nat) (#k: pos{k == n + 1}) (x: num) (v: vec n) (a: 
 val vec_dot_cons (#n: nat) (#k: pos{k == n + 1}) (x: num) (r: rvec n) (y: num) (c: cvec n)
   : Lemma (vec_dot #k (VCons x r) (VCons y c) == scalar_add (scalar_mul x y) (vec_dot r c))
           [SMTPat (vec_dot #k (VCons x r) (VCons y c))]
+
+val vec_append_nil (#n2: nat) (v: vec 0) (w: vec n2)
+  : Lemma (vec_append v w == w) [SMTPat (vec_append #0 #n2 v w)]
+
+val vec_append_cons (#n1 #n2: nat) (#k: pos{k == n1 + 1}) (x: num) (v: vec n1) (w: vec n2)
+  : Lemma (vec_append #k #n2 (VCons x v) w == VCons x (vec_append v w))
+          [SMTPat (vec_append #k #n2 (VCons x v) w)]

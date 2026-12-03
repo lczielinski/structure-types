@@ -27,8 +27,15 @@ let rec vec_dot #n r c =
   | VNil -> scalar_zero
   | VCons x r' -> let VCons y c' = c in scalar_add (scalar_mul x y) (vec_dot r' c')
 
+let rec vec_append #n1 #n2 v w =
+  match v with
+  | VNil -> w
+  | VCons x v' -> VCons x (vec_append v' w)
+
 let vec_add_cons #n #k x v y w = ()
 let vec_neg_cons #n #k x v = ()
 let vec_scalar_mul_cons #n #k x v a = ()
 let vec_scalar_div_cons #n #k x v a = ()
 let vec_dot_cons #n #k x r y c = ()
+let vec_append_nil #n2 v w = ()
+let vec_append_cons #n1 #n2 #k x v w = ()
