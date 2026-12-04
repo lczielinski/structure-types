@@ -10,7 +10,7 @@ open StructureTypes.Matrix.Transpose
 
 let rec symmetric (#n: nat) (m: mat n) : prop =
   match m with
-  | MNil -> True
+  | MNoRows -> True
   | MCons _ b c m' -> b == c /\ symmetric m'
 
 let symmetric_cons (#n: nat) (#k: pos{k == n + 1}) (a: num) (b: rvec n) (c: cvec n) (m: mat n)
@@ -20,7 +20,7 @@ let symmetric_cons (#n: nat) (#k: pos{k == n + 1}) (a: num) (b: rvec n) (c: cvec
 let rec symmetric_eq_transpose (#n: nat) (m: mat n)
   : Lemma (symmetric m <==> m == mat_transpose m) =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> symmetric_eq_transpose m'
 
 let symmetric_vec_dot (#n: nat) (m: mat n) (x y: cvec n)

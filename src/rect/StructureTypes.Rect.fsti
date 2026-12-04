@@ -9,11 +9,6 @@ noeq type rect (n: nat) : nat -> Type =
   | RNil : rect n 0
   | RCons : #k: nat -> cvec n -> rect n k -> rect n (k + 1)
 
-let rec rect_zero (#n #k: nat) : rect n k =
-  if k = 0 then RNil else RCons vec_zero (rect_zero #n #(k - 1))
-
-let rect_is_zero (#n #k: nat) (m: rect n k) : prop = m == rect_zero
-
 val rect_vec_mul (#n #k: nat) (m: rect n k) (x: cvec k) : y: cvec n
   {vec_is_zero x ==> vec_is_zero y}
 
@@ -38,15 +33,6 @@ let rect_reject (#n #k: nat) (m: rect n k) (q: cvec n) : rect n k = rect_sub m (
 (* n x k matrix times k x k matrix *)
 val rect_mat_mul (#n #k: nat) (q: rect n k) (r: mat k) : m: rect n k
   {k == 0 ==> m == q}
-
-(* m applied to each col of q *)
-val mat_rect_mul (#n #k: nat) (m: mat n) (q: rect n k) : rect n k
-
-(* x^T y *)
-val rect_rect_mul (#n #k: nat) (x y: rect n k) : mat k
-
-(* x y^T *)
-val rect_outer (#n #k: nat) (x y: rect n k) : r: mat n{k == 0 ==> mat_is_zero r}
 
 val rect_vec_mul_cons (#n #k: nat) (#j: pos{j == k + 1}) (v: cvec n) (m: rect n k) (x: num) (y: cvec k)
   : Lemma (rect_vec_mul #n #j (RCons v m) (VCons x y) == vec_add (vec_scalar_mul v x) (rect_vec_mul m y))
@@ -74,16 +60,3 @@ val rect_mat_mul_cons (#n #k: nat) (#j: pos{j == k + 1})
            == RCons (vec_add (vec_scalar_mul q a) (rect_vec_mul qs c))
                     (rect_add (vec_rect_outer q b) (rect_mat_mul qs r)))
           [SMTPat (rect_mat_mul #n #j (RCons q qs) (MCons a b c r))]
-
-val mat_rect_mul_cons (#n #k: nat) (#j: pos{j == k + 1}) (m: mat n) (v: cvec n) (q: rect n k)
-  : Lemma (mat_rect_mul #n #j m (RCons v q) == RCons (mat_vec_mul m v) (mat_rect_mul m q))
-          [SMTPat (mat_rect_mul #n #j m (RCons v q))]
-
-val rect_rect_mul_cons (#n #k: nat) (#j: pos{j == k + 1}) (x0: cvec n) (x: rect n k) (y0: cvec n) (y: rect n k)
-  : Lemma (rect_rect_mul #n #j (RCons x0 x) (RCons y0 y)
-           == MCons (vec_dot x0 y0) (vec_rect_mul x0 y) (vec_rect_mul y0 x) (rect_rect_mul x y))
-          [SMTPat (rect_rect_mul #n #j (RCons x0 x) (RCons y0 y))]
-
-val rect_outer_cons (#n #k: nat) (#j: pos{j == k + 1}) (x0: cvec n) (x: rect n k) (y0: cvec n) (y: rect n k)
-  : Lemma (rect_outer #n #j (RCons x0 x) (RCons y0 y) == mat_add (vec_outer x0 y0) (rect_outer x y))
-          [SMTPat (rect_outer #n #j (RCons x0 x) (RCons y0 y))]

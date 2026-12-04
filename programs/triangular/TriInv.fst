@@ -6,7 +6,7 @@ open StructureTypes.All
 let rec tri_inv (#n: nat) (l: mat n{lower l /\ nnz_diag l})
   : r: mat n{lower r /\ nnz_diag r /\ (unit_diag l ==> unit_diag r) /\ mat_is_inverse l r} =
   match l with
-  | MNil -> MNil
+  | MNoRows -> MNoRows
   | MCons a _ c l' ->
     let r' = tri_inv l' in
     let c' = vec_scalar_div (vec_neg (mat_vec_mul r' c)) a in

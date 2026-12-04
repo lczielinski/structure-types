@@ -6,7 +6,7 @@ let rec cholesky (#n: nat) (m: mat n{spd m})
   : l: mat n{lower l /\ pos_diag l /\ (forall (p: nat). lower_band p m ==> lower_band p l) /\
              mat_mul l (mat_transpose l) == m} =
   match m with
-  | MNil -> MNil
+  | MNoRows -> MNoRows
   | MCons a _ c _ ->
     let l11 = scalar_sqrt a in
     let l21 = vec_scalar_div c l11 in

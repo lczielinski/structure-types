@@ -6,7 +6,7 @@ let rec lu (#n: nat) (m: mat n{row_sdd m \/ spd m})
   : l: mat n{unit_lower l /\ (forall (p: nat). lower_band p m ==> lower_band p l)} &
     u: mat n{upper u /\ nnz_diag u /\ (forall (q: nat). upper_band q m ==> upper_band q u) /\ mat_mul l u == m} =
   match m with
-  | MNil -> (|MNil, MNil|)
+  | MNoRows -> (|MNoRows, MNoRows|)
   | MCons a b c _ ->
     let s = mat_schur m in
     let (|l, u|) = lu s in

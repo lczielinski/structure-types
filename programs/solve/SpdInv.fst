@@ -7,17 +7,17 @@ open TriInv
 
 let rec spd_inv_schur (#n: nat) (m: mat n{spd m})
   : r: mat n{mat_is_inverse m r} =
-  if n = 0 then MNil
+  if n = 0 then MNoRows
   else if n = 1 then
     let MCons a _ _ _ = m in
-    MCons (scalar_div scalar_one a) VNil VNil MNil
+    MCons (scalar_div scalar_one a) VNil VNil MNoRows
   else
     let n1 = n / 2 in
     let n2 = n - n1 in
-    let (|a, bt, c, d|) = mat_split n1 #n2 m in
+    let (|a, b, c, d|) = mat_split n1 #n2 m in
     let ai = spd_inv_schur a in
-    let si = spd_inv_schur (mat_block_schur ai bt c d) in
-    mat_block_inverse ai bt c si
+    let si = spd_inv_schur (mat_block_schur ai b c d) in
+    mat_block_inverse ai b c si
 
 let spd_inv_cholesky (#n: nat) (m: mat n{spd m})
   : r: mat n{mat_is_inverse m r} =

@@ -12,7 +12,7 @@ let rec lu_pivot (#n: nat) (m: mat n{invertible m})
     l: mat n{unit_lower l} &
     u: mat n{upper u /\ nnz_diag u /\ mat_mul p m == mat_mul l u} =
   match m with
-  | MNil -> (|mat_id, mat_id, m|)
+  | MNoRows -> (|mat_id, mat_id, m|)
   | MCons _ _ _ _ ->
     let (|p', m'|) = pivot m in
     let MCons a b c _ = m' in

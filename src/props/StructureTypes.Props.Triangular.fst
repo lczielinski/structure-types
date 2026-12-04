@@ -21,7 +21,7 @@ let rec unit_diag_mat_mul (#n: nat) (m1 m2: mat n)
           (ensures unit_diag (mat_mul m1 m2))
           [SMTPat (unit_diag (mat_mul m1 m2))] =
   match m1 with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m1' -> let MCons _ _ _ m2' = m2 in unit_diag_mat_mul m1' m2'
 
 let rec pos_diag_mat_mul (#n: nat) (m1 m2: mat n)
@@ -29,7 +29,7 @@ let rec pos_diag_mat_mul (#n: nat) (m1 m2: mat n)
           (ensures pos_diag (mat_mul m1 m2))
           [SMTPat (pos_diag (mat_mul m1 m2))] =
   match m1 with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m1' -> let MCons _ _ _ m2' = m2 in pos_diag_mat_mul m1' m2'
 
 let rec nnz_diag_mat_mul (#n: nat) (m1 m2: mat n)
@@ -37,5 +37,5 @@ let rec nnz_diag_mat_mul (#n: nat) (m1 m2: mat n)
           (ensures nnz_diag (mat_mul m1 m2))
           [SMTPat (nnz_diag (mat_mul m1 m2))] =
   match m1 with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m1' -> let MCons _ _ _ m2' = m2 in nnz_diag_mat_mul m1' m2'

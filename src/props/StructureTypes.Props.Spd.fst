@@ -28,7 +28,7 @@ let spd_cons #n #k a b c m =
 
 let rec spd_pos_diag #n m =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons a b c m' -> spd_cons #_ #n a b c m'; spd_pos_diag m'
 
 (* quad of the schur complement at y is quad of m at (-(b . y) / a, y) *)

@@ -16,8 +16,8 @@ let mat_schur_inverse (#n: nat) (#k: pos{k == n + 1})
     (alpha: num) (beta: rvec n) (gamma: cvec n) (delta: mat n)
   : Lemma (requires mat_is_inverse #k (MCons a b c d) (MCons alpha beta gamma delta))
           (ensures mat_is_inverse #n (mat_schur #k (MCons a b c d)) delta) =
-  mat_mul_cons #n #k a b c d alpha beta gamma delta;
-  mat_mul_cons #n #k alpha beta gamma delta a b c d;
+  mat_mul_cons #n #n #n #k #k #k a b c d alpha beta gamma delta;
+  mat_mul_cons #n #n #n #k #k #k alpha beta gamma delta a b c d;
   let ca = vec_scalar_div c a in
   vec_neg_unique (vec_scalar_mul beta a) (vec_mat_mul b delta);
   vec_scalar_mul_div_cancel beta a;

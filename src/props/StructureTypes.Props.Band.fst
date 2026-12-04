@@ -8,13 +8,13 @@ open StructureTypes.Matrix
 (* zero more than p below the diagonal *)
 let rec lower_band (#n: nat) (p: nat) (m: mat n) : prop =
   match m with
-  | MNil -> True
+  | MNoRows -> True
   | MCons _ _ c m' -> vec_is_zero_from p c /\ lower_band p m'
 
 (* zero more than q above the diagonal *)
 let rec upper_band (#n: nat) (q: nat) (m: mat n) : prop =
   match m with
-  | MNil -> True
+  | MNoRows -> True
   | MCons _ b _ m' -> vec_is_zero_from q b /\ upper_band q m'
 
 let banded (#n: nat) (p q: nat) (m: mat n) : prop = lower_band p m /\ upper_band q m
@@ -41,28 +41,28 @@ let rec lower_band_mono (#n: nat) (p q: nat) (m: mat n)
   : Lemma (requires lower_band p m /\ p <= q) (ensures lower_band q m)
           [SMTPat (lower_band p m); SMTPat (lower_band q m)] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> lower_band_mono p q m'
 
 let rec upper_band_mono (#n: nat) (p q: nat) (m: mat n)
   : Lemma (requires upper_band p m /\ p <= q) (ensures upper_band q m)
           [SMTPat (upper_band p m); SMTPat (upper_band q m)] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> upper_band_mono p q m'
 
 (* every n x n matrix has lower bandwidth n - 1 *)
 let rec lower_band_full (#n: nat) (p: nat) (m: mat n)
   : Lemma (requires n <= p + 1) (ensures lower_band p m) [SMTPat (lower_band p m)] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> lower_band_full p m'
 
 (* every n x n matrix has upper bandwidth n - 1 *)
 let rec upper_band_full (#n: nat) (q: nat) (m: mat n)
   : Lemma (requires n <= q + 1) (ensures upper_band q m) [SMTPat (upper_band q m)] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> upper_band_full q m'
 
 let rec lower_band_mat_id (#n: nat) (p: nat)
@@ -77,42 +77,42 @@ let rec lower_band_mat_transpose (#n: nat) (p: nat) (m: mat n)
   : Lemma (lower_band p (mat_transpose m) <==> upper_band p m)
           [SMTPat (lower_band p (mat_transpose m))] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> lower_band_mat_transpose p m'
 
 let rec upper_band_mat_transpose (#n: nat) (q: nat) (m: mat n)
   : Lemma (upper_band q (mat_transpose m) <==> lower_band q m)
           [SMTPat (upper_band q (mat_transpose m))] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> upper_band_mat_transpose q m'
 
 let rec lower_band_mat_add (#n: nat) (p: nat) (m1 m2: mat n)
   : Lemma (requires lower_band p m1 /\ lower_band p m2) (ensures lower_band p (mat_add m1 m2))
           [SMTPat (lower_band p (mat_add m1 m2))] =
   match m1 with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m1' -> let MCons _ _ _ m2' = m2 in lower_band_mat_add p m1' m2'
 
 let rec upper_band_mat_add (#n: nat) (q: nat) (m1 m2: mat n)
   : Lemma (requires upper_band q m1 /\ upper_band q m2) (ensures upper_band q (mat_add m1 m2))
           [SMTPat (upper_band q (mat_add m1 m2))] =
   match m1 with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m1' -> let MCons _ _ _ m2' = m2 in upper_band_mat_add q m1' m2'
 
 let rec lower_band_mat_neg (#n: nat) (p: nat) (m: mat n)
   : Lemma (requires lower_band p m) (ensures lower_band p (mat_neg m))
           [SMTPat (lower_band p (mat_neg m))] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> lower_band_mat_neg p m'
 
 let rec upper_band_mat_neg (#n: nat) (q: nat) (m: mat n)
   : Lemma (requires upper_band q m) (ensures upper_band q (mat_neg m))
           [SMTPat (upper_band q (mat_neg m))] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> upper_band_mat_neg q m'
 
 let rec lower_band_vec_outer (#n: nat) (p: nat) (c: cvec n) (r: rvec n)
@@ -143,7 +143,7 @@ let rec lower_band_mat_vec_mul (#n: nat) (p k j: nat) (m: mat n) (v: cvec n)
           (ensures vec_is_zero_from j (mat_vec_mul m v))
           [SMTPat (vec_is_zero_from j (mat_vec_mul m v)); SMTPat (lower_band p m); SMTPat (vec_is_zero_from k v)] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> let VCons _ v' = v in if k = 0 then () else lower_band_mat_vec_mul p (k - 1) (j - 1) m' v'
 
 (* if v is zero from k, v m is zero from q + k *)
@@ -152,7 +152,7 @@ let rec upper_band_vec_mat_mul (#n: nat) (q k j: nat) (v: rvec n) (m: mat n)
           (ensures vec_is_zero_from j (vec_mat_mul v m))
           [SMTPat (vec_is_zero_from j (vec_mat_mul v m)); SMTPat (upper_band q m); SMTPat (vec_is_zero_from k v)] =
   match m with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ _ m' -> let VCons _ v' = v in if k = 0 then () else upper_band_vec_mat_mul q (k - 1) (j - 1) v' m'
 
 let rec lower_band_mat_mul (#n: nat) (p1 p2 p: nat) (m1 m2: mat n)
@@ -160,7 +160,7 @@ let rec lower_band_mat_mul (#n: nat) (p1 p2 p: nat) (m1 m2: mat n)
           (ensures lower_band p (mat_mul m1 m2))
           [SMTPat (lower_band p (mat_mul m1 m2)); SMTPat (lower_band p1 m1); SMTPat (lower_band p2 m2)] =
   match m1 with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ _ c1 m1' ->
     let MCons _ b2 c2 m2' = m2 in
     vec_is_zero_from_mono p1 p c1;
@@ -173,7 +173,7 @@ let rec upper_band_mat_mul (#n: nat) (q1 q2 q: nat) (m1 m2: mat n)
           (ensures upper_band q (mat_mul m1 m2))
           [SMTPat (upper_band q (mat_mul m1 m2)); SMTPat (upper_band q1 m1); SMTPat (upper_band q2 m2)] =
   match m1 with
-  | MNil -> ()
+  | MNoRows -> ()
   | MCons _ b1 c1 m1' ->
     let MCons _ b2 _ m2' = m2 in
     vec_is_zero_from_mono q2 q b2;

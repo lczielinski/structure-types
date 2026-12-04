@@ -5,7 +5,7 @@ open StructureTypes.All
 let rec forward_sub (#n: nat) (l: mat n{lower l /\ nnz_diag l}) (b: cvec n)
   : x: cvec n{mat_vec_mul l x == b} =
   match l with
-  | MNil -> VNil
+  | MNoRows -> VNil
   | MCons a _ c l' ->
     let VCons b1 b' = b in
     let x1 = scalar_div b1 a in
