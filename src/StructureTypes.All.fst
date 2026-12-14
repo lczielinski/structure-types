@@ -35,3 +35,4 @@ include StructureTypes.Props.Orthonormal
 include StructureTypes.Block.Props
 include StructureTypes.Block.Invertible
 include StructureTypes.Block.Spd
+include StructureTypes.Hodlr

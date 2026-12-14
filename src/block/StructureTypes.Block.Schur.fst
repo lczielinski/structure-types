@@ -52,3 +52,23 @@ let mat_block_lu (#n1 #n2: nat) (a ai: mat n1) (b: gmat n1 n2) (c: gmat n2 n1) (
   in
   FStar.Classical.forall_intro aux;
   mat_ext m (mat_mul l u)
+
+(* [[a, b], [c, d]] [y - w x; x] = [a y; c y + (d - c w) x] when a w = b *)
+let mat_vec_mul_block_elim (#n1 #n2: nat) (#k: nat{k == n1 + n2})
+    (a: mat n1) (b: gmat n1 n2) (c: gmat n2 n1) (d: mat n2) (w: gmat n1 n2) (y: cvec n1) (x: cvec n2)
+  : Lemma (requires mat_mul a w == b)
+          (ensures mat_vec_mul #k #k (mat_block a b c d) (vec_append (vec_sub y (mat_vec_mul w x)) x)
+                   == vec_append (mat_vec_mul a y)
+                                 (vec_add (mat_vec_mul c y) (mat_vec_mul (mat_sub d (mat_mul c w)) x)))
+          [SMTPat (mat_vec_mul #k #k (mat_block a b c d) (vec_append (vec_sub y (mat_vec_mul w x)) x))] =
+  let wx = mat_vec_mul w x in
+  let cwx = mat_vec_mul c wx in
+  mat_vec_mul_block #n1 #n2 #k a b c d (vec_sub y wx) x;
+  mat_vec_mul_add_r a y (vec_neg wx);
+  mat_vec_mul_assoc a w x;
+  mat_vec_mul_add_r c y (vec_neg wx);
+  mat_vec_mul_add_l d (mat_neg (mat_mul c w)) x;
+  mat_vec_mul_neg_l (mat_mul c w) x;
+  mat_vec_mul_assoc c w x;
+  vec_add_assoc (mat_vec_mul c y) (vec_neg cwx) (mat_vec_mul d x);
+  vec_add_comm (vec_neg cwx) (mat_vec_mul d x)

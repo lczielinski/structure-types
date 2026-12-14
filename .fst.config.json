@@ -6,9 +6,11 @@
     "--include", "src/matrix",
     "--include", "src/block",
     "--include", "src/props",
+    "--include", "src/hodlr",
     "--include", "programs/triangular",
     "--include", "programs/factorization",
     "--include", "programs/solve",
+    "--include", "programs/hodlr",
     "--z3version", "4.13.3",
     "--fuel", "2", "--ifuel", "1"
   ]
