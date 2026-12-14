@@ -21,8 +21,6 @@ let mat_is_zero (#n #k: nat) (m: gmat n k) : prop = m == mat_zero
 let rec mat_id (#n: nat) : mat n =
   if n = 0 then MNoRows else MCons scalar_one vec_zero vec_zero (mat_id #(n - 1))
 
-let mat_is_id (#n: nat) (m: mat n) : prop = m == mat_id
-
 let top_left_nnz (#n #k: nat) (m: gmat n k) : prop =
   match m with
   | MCons a _ _ _ -> scalar_is_nnz a

@@ -1,6 +1,5 @@
 module StructureTypes.Block.Props
 
-open StructureTypes.Vector
 open StructureTypes.Vector.Append
 open StructureTypes.Matrix
 open StructureTypes.Matrix.Transpose

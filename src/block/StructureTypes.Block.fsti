@@ -79,9 +79,6 @@ val mat_block_inj (#n1 #n2: nat) (a1: mat n1) (b1: gmat n1 n2) (c1: gmat n2 n1) 
           (ensures a1 == a2 /\ b1 == b2 /\ c1 == c2 /\ d1 == d2)
           [SMTPat (mat_block a1 b1 c1 d1); SMTPat (mat_block a2 b2 c2 d2)]
 
-val mat_block_mcons (#n: nat) (a: num) (b: rvec n) (c: cvec n) (d: mat n)
-  : Lemma (mat_block #1 #n (MCons a VNil VNil MNoRows) (mat_row_cons b MNoRows) (mat_col_cons c (mat_zero #n #0)) d == MCons a b c d)
-
 val mat_id_block (#n1 #n2: nat)
   : Lemma (mat_block (mat_id #n1) (mat_zero #n1 #n2) (mat_zero #n2 #n1) (mat_id #n2) == mat_id)
           [SMTPat (mat_block (mat_id #n1) (mat_zero #n1 #n2) (mat_zero #n2 #n1) (mat_id #n2))]

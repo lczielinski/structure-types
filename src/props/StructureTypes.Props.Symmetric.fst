@@ -45,17 +45,3 @@ let symmetric_intro (#n: nat) (m: mat n)
   FStar.Classical.forall_intro aux;
   mat_ext (mat_transpose m) m;
   symmetric_eq_transpose m
-
-let symmetric_inverse (#n: nat) (a ai: mat n)
-  : Lemma (requires symmetric a /\ mat_is_inverse a ai) (ensures symmetric ai) =
-  let aux (x y: cvec n) : Lemma (vec_dot x (mat_vec_mul ai y) == vec_dot y (mat_vec_mul ai x)) =
-    let xi = mat_vec_mul ai x in
-    let yi = mat_vec_mul ai y in
-    mat_vec_mul_assoc a ai x;
-    mat_vec_mul_assoc a ai y;
-    vec_dot_comm (mat_vec_mul a xi) yi;
-    symmetric_vec_dot a yi xi;
-    vec_dot_comm xi y
-  in
-  FStar.Classical.forall_intro_2 aux;
-  symmetric_intro ai

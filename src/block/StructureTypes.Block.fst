@@ -168,8 +168,6 @@ let rec mat_block_inj #n1 #n2 a1 b1 c1 d1 a2 b2 c2 d2 =
     vec_append_inj ac1 ac2 y1 y2;
     mat_block_inj #j #n2 a1' b1' c1' d1 a2' b2' c2' d2
 
-let mat_block_mcons #n a b c d = ()
-
 let rec mat_id_block #n1 #n2 =
   if n1 = 0 then ()
   else begin
