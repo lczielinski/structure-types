@@ -46,6 +46,17 @@ val vec_mat_mul_col_cons (#n #k: nat) (#k1: pos{k1 == k + 1}) (v: rvec n) (c: cv
   : Lemma (vec_mat_mul #n #k1 v (mat_col_cons c m) == VCons (vec_dot v c) (vec_mat_mul v m))
           [SMTPat (vec_mat_mul #n #k1 v (mat_col_cons c m))]
 
+val mat_add_col_cons (#n #k: nat) (#k1: pos{k1 == k + 1}) (c1: cvec n) (m1: gmat n k) (c2: cvec n) (m2: gmat n k)
+  : Lemma (mat_add #n #k1 (mat_col_cons c1 m1) (mat_col_cons c2 m2) == mat_col_cons (vec_add c1 c2) (mat_add m1 m2))
+          [SMTPat (mat_add #n #k1 (mat_col_cons c1 m1) (mat_col_cons c2 m2))]
+
+val mat_neg_col_cons (#n #k: nat) (#k1: pos{k1 == k + 1}) (c: cvec n) (m: gmat n k)
+  : Lemma (mat_neg #n #k1 (mat_col_cons c m) == mat_col_cons (vec_neg c) (mat_neg m))
+          [SMTPat (mat_neg #n #k1 (mat_col_cons c m))]
+
+val vec_outer_col_cons (#n #k: nat) (c: cvec n) (y: num) (r: rvec k)
+  : Lemma (vec_outer c (VCons y r) == mat_col_cons (vec_scalar_mul c y) (vec_outer c r))
+
 (* mat_block a b c d is [[a, b], [c, d]] *)
 val mat_block (#n1 #n2: nat) (a: mat n1) (b: gmat n1 n2) (c: gmat n2 n1) (d: mat n2) : mat (n1 + n2)
 

@@ -110,6 +110,30 @@ let rec vec_mat_mul_col_cons #n #k #k1 v c m =
     | MNoCols -> ()
     | MCons a _ c2 m' -> scalar_mul_comm a v0; vec_mat_mul_col_cons #_ #_ #k v' c2 m'
 
+let rec mat_add_col_cons #n #k #k1 c1 m1 c2 m2 =
+  match c1 with
+  | VNil -> ()
+  | VCons _ _ ->
+    match m1 with
+    | MNoCols -> let MNoCols = m2 in ()
+    | MCons _ _ x1 m1' -> let MCons _ _ x2 m2' = m2 in mat_add_col_cons #_ #_ #k x1 m1' x2 m2'
+
+let rec mat_neg_col_cons #n #k #k1 c m =
+  match c with
+  | VNil -> ()
+  | VCons _ _ ->
+    match m with
+    | MNoCols -> ()
+    | MCons _ _ c2 m' -> mat_neg_col_cons #_ #_ #k c2 m'
+
+let rec vec_outer_col_cons #n #k c y r =
+  match c with
+  | VNil -> ()
+  | VCons x c' ->
+    match r with
+    | VNil -> ()
+    | VCons z r' -> scalar_mul_comm z x; vec_outer_col_cons c' z r'
+
 let rec mat_block #n1 #n2 a b c d =
   match a with
   | MNoRows -> d

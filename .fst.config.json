@@ -4,7 +4,6 @@
     "--include", "src/scalar",
     "--include", "src/vector",
     "--include", "src/matrix",
-    "--include", "src/rect",
     "--include", "src/block",
     "--include", "src/props",
     "--include", "programs/triangular",

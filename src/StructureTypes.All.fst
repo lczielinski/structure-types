@@ -16,9 +16,6 @@ include StructureTypes.Matrix.Outer
 include StructureTypes.Matrix.Mul
 include StructureTypes.Matrix.Transpose
 include StructureTypes.Matrix.Schur
-include StructureTypes.Rect
-include StructureTypes.Rect.Add
-include StructureTypes.Rect.Apply
 include StructureTypes.Block
 include StructureTypes.Block.Apply
 include StructureTypes.Block.Add
